@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+	<title>Maintenance Records</title>
+</head>
+
+<body>
+	<h2>Maintenance Records for {{ vehicle.year }} {{ vehicle.make }} {{ vehicle.model }}</h2>
+	
+	<form method="POST">
+		<label>Mileage:</label>
+		<input type="number" name="mileage" required><br><br>
+		
+		<label>Description:</label>
+		<input type="text" name="description" required><br><br>
+		
+		<button type="submit">Add Entry</button>
+	</form>
+	
+	<h2>Previous Entries</h2>
+	{% if vehicle.maintenance_records %}
+	<table border="1">
+		<tr>
+			<th>Mileage</th>
+			<th>Description</th>
+		</tr>
+		{% for entry in vehicle.maintenance_records %}
+		<tr>
+			<td>{{ entry.mileage }}</td>
+			<td>{{ entry.description }}</td>
+		</tr>
+		{% endfor %}
+	</table>
+	{% else %}
+	<p>No maintenance records yet.</p>
+	{% endif %}
+
+</body>
+
+
+
+
+</html>
