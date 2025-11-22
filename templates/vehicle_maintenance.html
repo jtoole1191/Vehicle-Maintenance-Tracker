@@ -1,20 +1,44 @@
-<!DOCTYPE html>
+{% extends "base.html" %}
 
-<html>
+{% block head %}
+{{ super() }}
+	<style>
+		table {
+			width: 80%;
+			border-collapse: collapse;
+			margin: 20px 0;
+		}
+		th, td {
+			border: 1px solid #ddd;
+			padding: 10px;
+			text-align: center;
+		}
+		th {
+			background-color: #f2f2f2;
+		}
+	</style>
+{% endblock %}
 
-<head>
-	<title>Maintenance Records</title>
-</head>
+{% block content %}
 
-<body>
 	<h2>Maintenance Records for {{ vehicle.year }} {{ vehicle.make }} {{ vehicle.model }}</h2>
 	
 	<form method="POST">
-		<label>Mileage:</label>
-		<input type="number" name="mileage" required><br><br>
+
+		<div style="margin-bottom: 10px">
+			<label for="date" style="display: inline-block; width: 100px;">Date</label>
+			<input type="date" id="maint_date" name="maint_date" required>
+		</div>
+
+		<div style="margin-bottom: 10px;">
+			<label for="mileage" style="display: inline-block; width: 100px;">Mileage:</label>
+			<input type="number" id="mileage" name="mileage" required><br><br>
+		</div>
 		
-		<label>Description:</label>
-		<input type="text" name="description" required><br><br>
+		<div style="margin-bottom: 10px;">
+			<label for="description" style="display: inline-block; width: 100px">Description:</label>
+			<textarea type="text" id="description" name="description" rows="5" cols="40" required></textarea><br><br>
+		</div>
 		
 		<button type="submit">Add Entry</button>
 	</form>
@@ -37,9 +61,4 @@
 	<p>No maintenance records yet.</p>
 	{% endif %}
 
-</body>
-
-
-
-
-</html>
+{% endblock %}

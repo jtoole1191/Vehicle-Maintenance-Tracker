@@ -1,11 +1,6 @@
-<!DOCTYPE html>
+{% extends "base.html" %}
 
-<html>
-<head>
-	<title>Add a New Vehicle</title>
-</head>
-
-<body>
+{% block content %}
 	<h2>Add a New Vehicle</h2>
 	<form method="POST">
 		<label>Year:</label><br>
@@ -20,14 +15,8 @@
 		<input type="submit" value="Add Vehicle"><br><br>
 	</form><br>
 	
-	
-	<a href="/view-vehicles">
-		<button style="padding: 5px 5px; font-size: 12px;">View Saved Vehicles</button>
-	</a><br><br>
-	<a href="/">
-		<button style="padding: 5px 5px; font-size: 12px;">Back to Home</button>
-	</a>
-	
+
+{% endblock %}	
 	
 </body>
 </html>

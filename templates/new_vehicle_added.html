@@ -1,23 +1,7 @@
-<!DOCTYPE html>
+{% extends "base.html" %}
 
-<html>
-<head>
-	<title>New Vehicle Added!</title>
-</head>
-
-<body>
+{% block content %}
 
 	<h3>Your {{ make }} {{ model }} was added successfully!</h3>
 	
-	<a href="/add-vehicle">
-		<button style="padding: 5px 5px; font-size: 12px;">Add New Vehicle</button>
-	</a><br><br>
-	<a href="/view-vehicles">
-		<button style="padding: 5px 5px; font-size: 12px;">View Saved Vehicles</button>
-	</a><br><br>
-	<a href="/">
-		<button style="padding: 5px 5px; font-size: 12px;">Back to Home</button>
-	</a>
-	
-</body>
-</html>
+{% endblock %}
