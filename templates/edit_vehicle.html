@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+	<h2>Edit Vehicle</h2>
+	<form method="POST">
+		<label>Year:</label><br>
+		<input type="number" name="year" value="{{ vehicle.year }}" required><br><br>
+		
+		<label>Make:</label><br>
+		<input type="text" name="make" value="{{ vehicle.make }}" required><br><br>
+		
+		<label>Model:</label><br>
+		<input type="text" name="model" value="{{ vehicle.model }}" required><br><br>
+		
+		<input type="submit" value="Save Changes">
+		<a href="{{ url_for('view_vehicles') }}" style="margin-left: 10px;">Cancel</a>
+	</form>
+{% endblock %}

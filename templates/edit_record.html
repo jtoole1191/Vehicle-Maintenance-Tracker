@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+	<h2>Edit Maintenance Entry</h2>
+	<form method="POST">
+		<label>Date:</label><br>
+		<input type="date" name="maint_date" value="{{ record.maint_date.isoformat() if record.maint_date else '' }}" required><br><br>
+		
+		<label>Mileage:</label><br>
+		<input type="number" name="mileage" value="{{ record.mileage }}" required><br><br>
+		
+		<label>Description:</label><br>
+		<textarea name="description" rows="4" cols="60" required">{{ record.description }}</textarea><br><br>
+		
+		<button type="submit">Save Changes</button>
+		<a href="{{ url_for('vehicle_maintenance', id=record.vehicle_id) }}" style="margin-left: 10px;">
+			<button type="button">Cancel</button>
+		</a>
+	</form>
+{% endblock %}
